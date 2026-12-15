@@ -40,17 +40,37 @@ function selectSkill(i){const names=["Core · L-sit","Legs · Nordic Curl","Hori
 
 
 function guideIllustration(ex){
-let body="",head=[70,35],floor="M12 124 H228",label="MOVEMENT DEMO";
-if(/dead bug/i.test(ex)){label="DEAD BUG";head=[65,82];body="M65 96 L104 100 L137 100 M86 98 L65 120 M105 100 L126 72 L145 58 M104 100 L128 120 L148 120 M75 98 L52 68 L35 54";}
-else if(/hollow/i.test(ex)){label="HOLLOW HOLD";head=[43,77];body="M56 88 Q93 111 133 95 M77 98 L55 122 M92 102 L113 122 M128 96 L157 69 L183 55 M130 96 L163 111 L193 115";}
-else if(/bridge/i.test(ex)||/slider/i.test(ex)){label="HAMSTRING BRIDGE";head=[44,91];body="M57 99 L87 77 L126 78 L155 102 L184 102 M87 77 L68 56 M126 78 L148 56 L166 56";}
-else if(/nordic/i.test(ex)){label="NORDIC CURL";head=[75,38];body="M76 52 L93 85 L133 92 L166 111 M93 85 L66 108 L46 108 M133 92 L155 70 L174 70 M46 108 L46 124 M166 111 L166 124";}
-else if(/front lever|hang|pull-up|muscle-up|inverted row/i.test(ex)){label="HANG / PULL";floor="M28 18 H212";head=[119,42];body="M119 56 L119 96 M119 66 L87 18 M119 66 L151 18 M119 96 L91 124 M119 96 L147 124";}
-else if(/L-sit|knee lift|support hold|tuck support|one-leg/i.test(ex)){label="L-SIT SUPPORT";floor="M34 112 H206 M54 112 V128 M186 112 V128";head=[77,40];body="M77 54 L86 91 L126 91 M82 69 L60 91 L60 112 M86 91 L126 91 L161 91 M126 91 L149 66";}
-else if(/handstand|pike|HSPU/i.test(ex)){label="PIKE / HANDSTAND";head=[54,93];body="M67 91 L106 57 L143 34 M106 57 L145 84 L176 84 M106 57 L87 25 L66 25 M143 34 L160 18";}
-else if(/planche|scapular|push-up|wrist/i.test(ex)){label="PLANK / PUSH";head=[47,68];body="M61 76 L113 83 L169 83 M84 80 L69 115 L56 115 M126 83 L146 115 L163 115 M169 83 L192 106";}
-else{label="BODYWEIGHT POSITION";head=[70,38];body="M70 52 L95 82 L145 82 M82 65 L53 95 L35 95 M95 82 L118 112 L145 112 M145 82 L176 105 L198 105";}
-return '<div class="small">'+label+' · YELLOW DUDE</div><svg class="dude-demo" viewBox="0 0 240 140" role="img" aria-label="'+label+' illustrated exercise position"><path d="'+floor+'" stroke="#41664f" stroke-width="4" stroke-linecap="round" fill="none"/><g fill="none" stroke="#ffd400" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="'+body+'"/></g><circle cx="'+head[0]+'" cy="'+head[1]+'" r="13" fill="#ffd400" stroke="#17251b" stroke-width="2"/></svg>';
+let label="MOVEMENT",a="",b="",floorA="M8 126 H112",floorB="M128 126 H232";
+const head=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="12" fill="#ffd400"/>';
+const line=(d,w=12)=>'<path d="'+d+'" fill="none" stroke="#ffd400" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+if(/dead bug/i.test(ex)||/hollow/i.test(ex)){
+ label=/dead bug/i.test(ex)?"DEAD BUG":"HOLLOW HOLD";
+ a=head(34,91)+line("M46 97 Q65 105 83 99 M55 100 L42 121 M72 101 L88 121 M55 98 L43 76 L28 68 M75 100 L93 81 L107 73");
+ b=head(150,91)+line("M162 97 Q181 108 199 97 M170 101 L158 121 M188 101 L205 121 M169 97 L153 75 L138 67 M197 97 L211 78 L224 72");
+}else if(/nordic/i.test(ex)){
+ label="NORDIC CURL";floorA="M8 122 H112";floorB="M128 122 H232";
+ a=head(35,42)+line("M45 52 L65 80 L88 106 M65 80 L45 105 L24 105 M88 106 L105 119 M45 105 L45 121");
+ b=head(150,49)+line("M161 57 L178 82 L198 105 M178 82 L155 104 L137 104 M198 105 L218 117 M155 104 L155 121");
+}else if(/front lever|hang|pull-up|muscle-up|inverted row/i.test(ex)){
+ label="PULLING";floorA="M8 18 H112";floorB="M128 18 H232";
+ a=head(60,42)+line("M60 55 L60 91 M60 65 L37 18 M60 65 L83 18 M60 91 L43 119 M60 91 L78 119");
+ b=head(180,42)+line("M180 55 L180 91 M180 65 L157 18 M180 65 L203 18 M180 91 L163 119 M180 91 L198 119");
+}else if(/L-sit|knee lift|support hold|tuck support|one-leg/i.test(ex)){
+ label="L-SIT SUPPORT";floorA="M8 108 H112 M22 108 V126 M98 108 V126";floorB="M128 108 H232 M142 108 V126 M218 108 V126";
+ a=head(34,35)+line("M34 48 L39 82 L64 82 M37 62 L23 84 L23 108 M64 82 L88 82 L101 82 M64 82 L83 62");
+ b=head(154,35)+line("M154 48 L159 82 L185 82 M157 62 L143 84 L143 108 M185 82 L211 82 L225 82 M185 82 L204 61");
+}else if(/handstand|pike|HSPU/i.test(ex)){
+ label="VERTICAL PUSH";floorA="M8 124 H112";floorB="M128 124 H232";
+ a=head(31,27)+line("M31 40 L31 78 M31 54 L15 83 M31 54 L47 83 M31 78 L18 119 M31 78 L46 119");
+ b=head(151,27)+line("M151 40 L151 78 M151 54 L135 83 M151 54 L167 83 M151 78 L138 119 M151 78 L166 119");
+}else if(/planche|scapular|push-up|wrist/i.test(ex)){
+ label="HORIZONTAL PUSH";floorA="M8 119 H112";floorB="M128 119 H232";
+ a=head(24,67)+line("M37 72 L70 78 L100 78 M54 76 L43 112 M81 78 L93 112 M100 78 L108 112");
+ b=head(144,67)+line("M157 72 L190 78 L220 78 M174 76 L163 112 M201 78 L213 112 M220 78 L228 112");
+}else{
+ label="BODYWEIGHT";a=head(34,36)+line("M34 49 L42 82 L70 82 M39 61 L22 84 L18 108 M70 82 L92 105 M70 82 L94 63");b=head(154,36)+line("M154 49 L162 82 L190 82 M159 61 L142 84 L138 108 M190 82 L212 105 M190 82 L214 63");
+}
+return '<div class="small">'+label+' · YELLOW DUDE</div><svg class="dude-demo" viewBox="0 0 240 140" role="img" aria-label="'+label+' start and finish exercise illustration"><rect x="2" y="3" width="116" height="132" rx="12" fill="#17251b" stroke="#36513d"/><rect x="122" y="3" width="116" height="132" rx="12" fill="#17251b" stroke="#36513d"/><path d="'+floorA+'" stroke="#66736a" stroke-width="5" stroke-linecap="round" fill="none"/><path d="'+floorB+'" stroke="#66736a" stroke-width="5" stroke-linecap="round" fill="none"/>'+a+b+'<text x="60" y="137" fill="#e9eee9" font-size="9" text-anchor="middle">START</text><text x="180" y="137" fill="#e9eee9" font-size="9" text-anchor="middle">FINISH</text></svg>';
 }
 function toggleGuide(i){s.openGuide=s.openGuide===i?-1:i;save();render()}
 function guideText(ex){
