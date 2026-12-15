@@ -34,7 +34,7 @@ const plans={
 ["Seated pike leg lift","3 × 6–8 / leg","L-sit compression","Keep chest lifted; use a bent knee if needed."],
 ["Side plank","2 × 15–25 sec / side","Trunk stability","Keep hips stacked and breathe."]
 ]}
-let s;try{s=JSON.parse(localStorage.getItem("program-state"))||{}}catch(e){s={}}s={tab:"Home",weight:"56",waist:"",course:"Foundation",lesson:0,day:"Push",done:[],lessons:[],...s};
+let s;try{s=JSON.parse(localStorage.getItem("program-state"))||{}}catch(e){s={}}s={tab:"Home",weight:"56",waist:"",course:"Foundation",lesson:0,day:"Push",done:[],lessons:[],...s};s.done=Array.isArray(s.done)?s.done:[];s.lessons=Array.isArray(s.lessons)?s.lessons:[];s.weight=s.weight??"56";s.waist=s.waist??"";
 function save(){localStorage.setItem("program-state",JSON.stringify(s))}function tab(t){s.tab=t;save();render()}document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 function selectSkill(i){const names=["Core · L-sit","Legs · Nordic Curl","Horizontal Pull · Front Lever","Vertical Pull · Clean Muscle-Up","Vertical Push · Handstand Push-up","Horizontal Push · Full Planche Push-up"];s.skillBranch=names[i]||names[0];save();render()}
 
